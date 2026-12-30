@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#1d1038">
+<title>Rok 2027 pro maminku</title>
+<meta name="claude:search" content="Novoroční dárkový web pro maminku s několika stránkami: měsíční obálky, sklenice vzkazů, kupóny, kolo štěstí a ohňostroj na noční obloze.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d1038;--bg2:#4a1f5c;--ink:#fff4e6;--card:#ffffff17;--gold:#ffc766;--rose:#ff7a9c;--dark:#2a1240;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(170deg,var(--bg),var(--bg2)) fixed;color:var(--ink);font:1.05rem/1.6 Nunito,system-ui,sans-serif;text-align:center}
+h1,h2,.e b{font-family:"Playfair Display",Georgia,serif;line-height:1.15}
+h1{font-size:clamp(2.6rem,10vw,5rem);margin:2rem 0 1rem}
+h2{font-size:2.2rem;color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;padding:1rem}
+nav a{color:var(--ink);text-decoration:none;padding:.35rem .9rem;border-radius:2rem;background:var(--card)}
+nav a[aria-current]{background:var(--gold);color:var(--dark)}
+main{max-width:46rem;margin:auto;padding:1rem 1.2rem 4rem}
+section{display:none}section.on{display:block}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.btn{display:inline-block;background:var(--gold);color:var(--dark);font-weight:700;border-radius:2rem;padding:.8rem 1.8rem;text-decoration:none;margin:.4rem}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}
+.e{position:relative;aspect-ratio:4/3;border-radius:8px;background:var(--ink);color:var(--dark);overflow:hidden;transition:transform .2s}
+.e:hover{transform:translateY(-4px) rotate(-2deg)}
+.e::before{content:"";position:absolute;inset:0 0 42% 0;background:#f3d9c4;clip-path:polygon(0 0,100% 0,50% 100%)}
+.e b{position:absolute;inset:auto 0 .4rem}
+.e i{position:absolute;left:calc(50% - .8rem);top:calc(58% - 1rem);width:1.6rem;height:1.6rem;border-radius:50%;background:var(--rose)}
+.locked{opacity:.5}
+.paper{background:var(--ink);color:var(--dark);border-radius:12px;padding:2rem 1.2rem;font:500 1.5rem/1.4 "Playfair Display",Georgia,serif;margin:1rem 0}
+.c{display:block;width:100%;background:var(--card);border:2px dashed var(--gold);border-radius:12px;padding:1.1rem;margin:.7rem 0}
+.used{opacity:.45;text-decoration:line-through}
+#wheel{width:min(17rem,75vw);aspect-ratio:1;margin:1rem auto;border-radius:50%;border:6px solid var(--ink);transition:transform 3s cubic-bezier(.2,.8,.2,1);background:conic-gradient(#ffc766 0 60deg,#ff7a9c 0 120deg,#8fd6c4 0 180deg,#ffc766 0 240deg,#ff7a9c 0 300deg,#8fd6c4 0)}
+#wheel span{position:absolute;inset:0;text-align:center;padding-top:8%;font-size:1.8rem;transform:rotate(var(--a))}
+#wheel{position:relative}
+dialog{border:0;border-radius:16px;background:var(--ink);color:var(--dark);width:min(24rem,80vw);padding:2rem;text-align:center}
+dialog::backdrop{background:#0b0520cc}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+textarea{width:100%;box-sizing:border-box;font:inherit}
+</style>
+</head>
+<body>
+<nav id="nav"><a href="#uvod">Úvod</a><a href="#obalky">Obálky</a><a href="#vzkazy">Vzkazy</a><a href="#kupony">Kupóny</a><a href="#kolo">Kolo štěstí</a></nav>
+<main>
+<section id="uvod"><h1>Šťastný nový rok, mami</h1><p>Tohle je dárek, který vydrží celých dvanáct měsíců.</p><a class="btn" href="#obalky">Otevřít dárek</a><button class="btn" id="boom">Ohňostroj 🎆</button></section>
+<section id="obalky"><h2>24 obálek</h2><p>Nová se odemkne vždy 1. a 15. v měsíci.</p><div class="grid" id="g"></div></section>
+<section id="vzkazy"><h2>Sklenice vzkazů</h2><p class="paper" id="out" aria-live="polite">Jeden vzkaz pokaždé, když potěší.</p><button class="btn" id="jar">Vytáhnout vzkaz</button></section>
+<section id="kupony"><h2>Kupóny</h2><p>Platí celý rok 2027. Po využití na kupón klepni.</p><div id="cp"></div></section>
+<section id="kolo"><h2>Co spolu podnikneme?</h2><div aria-hidden="true">▼</div><div id="wheel"></div><p class="paper" id="win" aria-live="polite">Zatoč a uvidíš.</p><button class="btn" id="spin">Zatočit</button></section>
+<section id="admin"><h2>Správa</h2><p>Uprav texty, přidej fotky, stáhni data.js a nahraj ho na GitHub.</p><div id="al"></div><button class="btn" id="save">Stáhnout data.js</button></section>
+</main>
+<dialog id="d"><h2 id="dh" style="color:inherit"></h2><p id="dt"></p><img id="df" alt="" hidden style="max-width:100%;border-radius:8px"><form method="dialog"><button class="btn">Zavřít</button></form></dialog>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const M=window.DATA;
+let all=false;
+function envelopes(){$("g").innerHTML="";M.forEach((o,i)=>{const day=new Date(2027,i>>1,i%2?15:1),open=all||new Date()>=day,b=document.createElement("button");
+b.className="e"+(open?"":" locked");b.innerHTML="<i></i><b></b>";b.lastChild.textContent=o.n;
+b.onclick=()=>{$("dh").textContent=o.n;$("dt").textContent=open?o.t:"Tahle obálka se otevře "+day.toLocaleDateString("cs")+".";const p=$("df");p.hidden=!(open&&o.f);if(!p.hidden)p.src=o.f;$("d").showModal();if(open)fire()};$("g").appendChild(b)})}
+function admin(){const l=$("al");if(l.children.length)return;M.forEach(o=>{const d=document.createElement("div");d.className="c";d.innerHTML="<b></b><textarea rows=2></textarea><input type=file accept=image/*><small></small>";
+const[h,t,f,n]=d.children;h.textContent=o.n;t.value=o.t;t.oninput=()=>o.t=t.value;n.textContent=o.f?" ✓ fotka uložena":"";
+f.onchange=async()=>{const im=await createImageBitmap(f.files[0]),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);o.f=c.toDataURL("image/jpeg",.75);n.textContent=" ✓ fotka přidána"};l.appendChild(d)})}
+$("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["window.DATA="+JSON.stringify(M)+";"],{type:"text/javascript"}));a.download="data.js";a.click()};
+function route(){let h=location.hash.slice(1);if(h==="nahled"){all=true;h="obalky";envelopes()}
+if(!["admin","obalky","vzkazy","kupony","kolo"].includes(h))h="uvod";
+document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===h));
+document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));if(h==="admin")admin();scrollTo(0,0)}
+const V=["Mám tě moc rád.","Díky, že mě vždycky vyslechneš.","S tebou je doma opravdu doma.","Díky za všechno, co děláš a není to hned vidět.","Tvoje objetí spraví skoro všechno.","Zasloužíš si dneska chvilku jen pro sebe.","Jsem rád, že jsi moje máma."];
+$("jar").onclick=()=>{const l=V.filter(x=>x!==$("out").textContent);$("out").textContent=l[Math.random()*l.length|0]};
+let U=[];try{U=JSON.parse(localStorage.getItem("kupony"))||[]}catch(e){}
+["☕ Snídaně až do postele","🍽️ Umyté nádobí bez řečí","🤗 Jedno velké objetí kdykoli","💬 Společná káva a povídání","🧹 Pomoc s úklidem","🍲 Večeře, kterou uvařím já","🛒 Nákup zařídím za tebe","🌷 Kytka jen tak pro radost","💆 Hodina klidu, nikdo neruší","🎬 Film podle tvého výběru","📸 Společná fotka na památku","🍰 Posezení v cukrárně"].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.className="c"+(U.includes(i)?" used":"");
+b.onclick=()=>{b.classList.toggle("used");U=U.includes(i)?U.filter(x=>x!==i):[...U,i];try{localStorage.setItem("kupony",JSON.stringify(U))}catch(e){}};$("cp").appendChild(b)});
+const O=[["🚶","Procházka"],["🎲","Deskovka"],["🍳","Společné vaření"],["🎬","Film"],["🚗","Výlet"],["🍰","Cukrárna"]];
+O.forEach((o,i)=>{const s=document.createElement("span");s.textContent=o[0];s.style.setProperty("--a",i*60+30+"deg");$("wheel").appendChild(s)});
+let turn=0;
+$("spin").onclick=()=>{const i=Math.random()*6|0;turn+=1800+(360-(i*60+30)-turn%360+360)%360;$("wheel").style.transform="rotate("+turn+"deg)";$("spin").disabled=true;$("win").textContent="Točí se…";
+setTimeout(()=>{$("win").textContent=O[i][1]+" 🎉";$("spin").disabled=false},3100)};
+let P=[],running=false;
+function fire(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=$("fx"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+for(let k=0;k<5;k++){const a=Math.random()*c.width,b=Math.random()*c.height*.6,col="hsl("+Math.random()*360+",90%,68%)";for(let i=0;i<60;i++){const g=Math.random()*7,v=Math.random()*4;P.push({x:a,y:b,u:Math.cos(g)*v,v:Math.sin(g)*v,c:col,l:50+Math.random()*40})}}
+if(running)return;running=true;(function t(){x.clearRect(0,0,c.width,c.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.x+=p.u;p.y+=p.v+=.04;x.fillStyle=p.c;x.fillRect(p.x,p.y,3,3)});if(P.length)requestAnimationFrame(t);else running=false})()}
+$("boom").onclick=fire;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+envelopes();addEventListener("hashchange",route);route();fire();
+</script>
+</body>
+</html>
